@@ -4,6 +4,7 @@ def mostrar_menu():
     print("2 - Listar tarefas")
     print("3 - Concluir tarefa")
     print("4 - Excluir tarefa")
+    print("5 - Editar tarefa")
     print("0 - Sair")
 
 
@@ -124,6 +125,36 @@ def excluir_tarefa(tarefas):
         print("Exclusão cancelada.")
 
 
+def editar_tarefa(tarefas):
+    if not tarefas:
+        print("Não há tarefas para editar.")
+        return
+
+    listar_tarefas(tarefas)
+    id_tarefa = solicitar_id()
+
+    if id_tarefa is None:
+        return
+
+    tarefa = buscar_tarefa(tarefas, id_tarefa)
+
+    if tarefa is None:
+        print("Tarefa não encontrada.")
+        return
+
+    novo_titulo = input("Digite o novo título da tarefa: ").strip()
+
+    if not novo_titulo:
+        print("O título não pode ficar vazio.")
+        return
+
+    titulo_anterior = tarefa["titulo"]
+    tarefa["titulo"] = novo_titulo
+    print(
+        f'Tarefa "{titulo_anterior}" editada para "{novo_titulo}"!'
+    )
+
+
 def main():
     tarefas = []
     proximo_id = 1
@@ -140,6 +171,8 @@ def main():
             concluir_tarefa(tarefas)
         elif opcao == "4":
             excluir_tarefa(tarefas)
+        elif opcao == "5":
+            editar_tarefa(tarefas)
         elif opcao == "0":
             print("Programa encerrado. Até mais!")
             break
